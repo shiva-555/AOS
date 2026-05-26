@@ -7,3 +7,10 @@ variable "private_app_subnet_az1_cidr" {}
 variable "private_app_subnet_az2_cidr" {}
 variable "private_data_subnet_az1_cidr" {}
 variable "private_data_subnet_az2_cidr" {}
+variable "key_name" {
+  description = "EC2 key pair name"
+  type        = string
+}
+variable "db_password" {
+  sensitive = true
+}
