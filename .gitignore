@@ -1,15 +1,18 @@
 # Terraform
 **/.terraform/*
+**/.terraform/**
 *.tfstate
 *.tfstate.*
 .terraform.lock.hcl
-crash.log
-
-# Terraform variables
 terraform.tfvars
 *.tfvars
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 
-# Sensitive files
+# Keys
 *.pem
 *.key
 
