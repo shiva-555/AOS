@@ -12,3 +12,7 @@ output "backend_security_group_id" {
 output "rds_security_group_id" {
   value = aws_security_group.rds_security_group.id
 }
+
+output "eks_node_security_group_id" {
+  value = aws_security_group.eks_node_security_group.id
+}

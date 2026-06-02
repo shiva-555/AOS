@@ -101,3 +101,23 @@ resource "aws_iam_role_policy_attachment" "ecr_read_only" {
 
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 }
+
+
+
+# ==========================================
+# IAM INSTANCE PROFILE FOR EKS WORKER NODES
+# ==========================================
+
+resource "aws_iam_instance_profile" "eks_node_instance_profile" {
+
+  name = "${var.project_name}-eks-node-instance-profile"
+
+  role = aws_iam_role.eks_node_group_role.name
+}
+
+resource "aws_iam_role_policy_attachment" "ssm_managed_core" {
+
+  role = aws_iam_role.eks_node_group_role.name
+
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
